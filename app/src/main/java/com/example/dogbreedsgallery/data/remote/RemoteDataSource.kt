@@ -5,7 +5,27 @@ class RemoteDataSource(
 ) {
 
     suspend fun getBreeds(): List<BreedDto> {
-        return dogApi.getBreeds()
+        val result = mutableListOf<BreedDto>()
+        val loadedIds = mutableSetOf<Int>()
+
+        var page = 0
+
+        while (true) {
+            val breeds = dogApi.getBreeds(page = page)
+
+            if (breeds.isEmpty()) break
+
+            val newBreeds = breeds.filter {
+                loadedIds.add(it.id)
+            }
+
+            if (newBreeds.isEmpty()) break
+
+            result.addAll(newBreeds)
+            page++
+        }
+
+        return result
     }
 
     suspend fun getBreedImages(

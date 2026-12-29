@@ -7,7 +7,11 @@ import retrofit2.http.Query
 interface DogApi {
 
     @GET("breeds")
-    suspend fun getBreeds(): List<BreedDto>
+    suspend fun getBreeds(
+        @Query("limit") limit: Int = 100,
+        @Query("page") page: Int = 0,
+        @Query("order") order: String = "ASC"
+    ): List<BreedDto>
 
     @GET("images/search")
     suspend fun getBreedImages(
