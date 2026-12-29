@@ -16,6 +16,8 @@ import com.example.dogbreedsgallery.AppDependencies
 import com.example.dogbreedsgallery.ui.viewmodel.BreedViewModel
 import com.example.dogbreedsgallery.ui.viewmodel.BreedViewModelFactory
 import androidx.compose.material3.CircularProgressIndicator
+import com.example.dogbreedsgallery.ui.components.BreedCard
+import androidx.compose.ui.unit.dp
 
 @Composable
 fun DogBreedsApp() {
@@ -56,11 +58,17 @@ fun DogBreedsApp() {
                 }
 
                 else -> {
-                    Text(
-                        text = "Loaded breeds: ${uiState.breeds.size}",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    val breed = uiState.breeds.firstOrNull()
+
+                    if (breed != null) {
+                        BreedCard(
+                            breed = breed,
+                            onClick = {},
+                            modifier = Modifier.padding(16.dp)
+                        )
+                    } else {
+                        Text("No breeds found")
+                    }
                 }
             }
         }
