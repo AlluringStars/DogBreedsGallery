@@ -6,11 +6,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.material3.MaterialTheme
 
 @Composable
 fun DogBreedsApp() {
     Scaffold(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.background
     ) { innerPadding ->
         Box(
             modifier = Modifier
@@ -18,7 +20,11 @@ fun DogBreedsApp() {
                 .padding(innerPadding),
             contentAlignment = Alignment.Center
         ) {
-            Text(text = "Dog Breeds Gallery")
+            Text(
+                text = "Dog Breeds Gallery 🐾",
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
         }
     }
 }
