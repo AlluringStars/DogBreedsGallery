@@ -21,7 +21,7 @@ abstract class BreedDatabase : RoomDatabase() {
 
         fun getDatabase(context: Context): BreedDatabase {
             return INSTANCE ?: synchronized(this) {
-
+                INSTANCE?.let { return@synchronized it }
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     BreedDatabase::class.java,
