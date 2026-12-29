@@ -6,6 +6,7 @@ import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import java.util.concurrent.TimeUnit
+import com.example.dogbreedsgallery.BuildConfig
 
 object NetworkClient {
 
@@ -15,7 +16,9 @@ object NetworkClient {
         .addLast(KotlinJsonAdapterFactory())
         .build()
 
-    fun createRetrofit(apiKey: String = ""): Retrofit {
+    fun createRetrofit(
+        apiKey: String = BuildConfig.DOG_API_KEY
+    ): Retrofit {
 
         val okHttpClient = OkHttpClient.Builder()
             .connectTimeout(20, TimeUnit.SECONDS)
